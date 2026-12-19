@@ -1,1 +1,12 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Autorisation</title></head><body><h1>Autorisation reçue</h1><p>Copie le lien complet de cette page (barre d'adresse) et envoie-le à Claude.</p></body></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Autorisation</title></head><body><h1>Autorisation reçue</h1><p id="m">Copie le lien complet de cette page (barre d'adresse) et envoie-le à Claude.</p>
+<script>
+// Retour vers Malin Factory (réseau local uniquement)
+const q = new URLSearchParams(location.search), st = q.get("state") || "";
+if (st.startsWith("studio_")) {
+  const back = decodeURIComponent(st.slice(7));
+  if (/^https?:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|100\.\d+\.\d+\.\d+)(:\d+)?$/.test(back)) {
+    document.getElementById("m").textContent = "Returning to Malin Factory…";
+    location.replace(back + "/oauth" + location.search);
+  }
+}
+</script></body></html>
